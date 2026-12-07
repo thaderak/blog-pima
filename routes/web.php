@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,5 +28,10 @@ Route::middleware('guest')->group(function (): void {
 
 // Authenticated Routes
 Route::middleware('auth')->group(function (): void {
+    Route::get('/mi-cuenta', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/mi-cuenta', [ProfileController::class, 'updateProfile'])->name('profile.update');
+    Route::put('/mi-cuenta/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::delete('/mi-cuenta', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });

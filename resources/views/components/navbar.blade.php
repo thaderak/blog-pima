@@ -175,21 +175,29 @@
                             aria-expanded="false"
                             aria-haspopup="true"
                         >
-                            <span class="w-6 h-6 rounded-full bg-pima-900 text-pima-50 flex items-center justify-center text-[10px] font-bold">
-                                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                            <span class="w-6 h-6 rounded-full {{ Auth::user()->avatar_classes }} flex items-center justify-center text-[10px] font-bold">
+                                {{ Auth::user()->initials }}
                             </span>
                             <span class="max-w-[80px] lg:max-w-[110px] truncate text-[12px] font-medium">{{ Auth::user()->name }}</span>
                             <x-icon name="chevron-down" class="w-3 h-3 text-pima-500 group-hover/user:rotate-180 transition-transform duration-300" />
                         </button>
 
                         {{-- Dropdown Menu --}}
-                        <div class="invisible group-hover/user:visible opacity-0 group-hover/user:opacity-100 transition-all duration-300 transform translate-y-2 group-hover/user:translate-y-0 absolute top-full right-0 pt-2 w-56 z-50 pointer-events-none group-hover/user:pointer-events-auto">
+                        <div class="invisible group-hover/user:visible opacity-0 group-hover/user:opacity-100 transition-all duration-300 transform translate-y-2 group-hover/user:translate-y-0 absolute top-full right-0 pt-2 w-60 z-50 pointer-events-none group-hover/user:pointer-events-auto">
                             <div class="p-2.5 rounded-2xl glass-subtle shadow-2xl border border-white/80 bg-white/95 backdrop-blur-xl">
-                                <div class="px-3 py-2 border-b border-pima-200/50 mb-1">
+                                <div class="px-3 py-2 border-b border-pima-200/50 mb-1.5">
                                     <span class="text-[9px] tracking-[0.2em] uppercase font-bold text-pima-500 block">Mi Cuenta Pima</span>
                                     <span class="text-xs font-semibold text-pima-900 block truncate">{{ Auth::user()->name }}</span>
                                     <span class="text-[11px] text-pima-500 font-light block truncate">{{ Auth::user()->email }}</span>
                                 </div>
+
+                                <a 
+                                    href="{{ route('profile.edit') }}" 
+                                    class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium {{ request()->routeIs('profile.*') ? 'bg-pima-100 text-pima-900 font-semibold' : 'text-pima-800 hover:bg-pima-100/70' }} transition-colors mb-1"
+                                >
+                                    <x-icon name="sliders" class="w-3.5 h-3.5 text-pima-600" />
+                                    <span>Mi Perfil y Preferencias</span>
+                                </a>
 
                                 <form method="POST" action="{{ route('logout') }}" class="w-full">
                                     @csrf
@@ -276,22 +284,28 @@
                     </a>
                 </div>
             @else
-                <div class="mx-3 p-3 bg-white/80 rounded-xl border border-pima-200/70 flex items-center justify-between">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-8 h-8 rounded-full bg-pima-900 text-pima-50 flex items-center justify-center text-xs font-bold shrink-0">
-                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                        </span>
-                        <div class="truncate">
-                            <span class="block text-xs font-semibold text-pima-900 truncate">{{ Auth::user()->name }}</span>
-                            <span class="block text-[11px] text-pima-500 truncate">{{ Auth::user()->email }}</span>
+                <div class="mx-3 p-3 bg-white/80 rounded-xl border border-pima-200/70 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-full {{ Auth::user()->avatar_classes }} flex items-center justify-center text-xs font-bold shrink-0">
+                                {{ Auth::user()->initials }}
+                            </span>
+                            <div class="truncate">
+                                <span class="block text-xs font-semibold text-pima-900 truncate">{{ Auth::user()->name }}</span>
+                                <span class="block text-[11px] text-pima-500 truncate">{{ Auth::user()->email }}</span>
+                            </div>
                         </div>
+                        <form method="POST" action="{{ route('logout') }}" class="shrink-0">
+                            @csrf
+                            <button type="submit" class="p-2 rounded-lg text-red-600 hover:bg-red-50 transition-colors cursor-pointer" title="Cerrar Sesión">
+                                <x-icon name="log-out" class="w-4 h-4" />
+                            </button>
+                        </form>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}" class="shrink-0">
-                        @csrf
-                        <button type="submit" class="p-2 rounded-lg text-red-600 hover:bg-red-50 transition-colors cursor-pointer" title="Cerrar Sesión">
-                            <x-icon name="log-out" class="w-4 h-4" />
-                        </button>
-                    </form>
+                    <a href="{{ route('profile.edit') }}" class="flex items-center justify-center gap-1.5 w-full py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-pima-100 text-pima-900 hover:bg-pima-200 transition-colors">
+                        <x-icon name="sliders" class="w-3.5 h-3.5" />
+                        <span>Mi Perfil y Preferencias</span>
+                    </a>
                 </div>
             @endguest
         </div>
